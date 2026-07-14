@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://efes-studio.it/sitemap.xml

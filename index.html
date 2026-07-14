@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="it" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EFES Studio | Luxury Italian Leather & Marine Interior Specialists</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts pairing: Inter, Cormorant Garamond, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                DEFAULT: '#D4AF37',
+                hover: '#B8962E',
+                light: '#E6D390',
+              },
+              dark: {
+                bg: '#0A0A0B',
+                card: '#111113',
+                input: '#17171A',
+                border: '#222226'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Cormorant Garamond', 'serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth transitions */
+      .page-tab {
+        display: none;
+      }
+      .page-tab.active {
+        display: block;
+      }
+      /* Custom scrollbar for luxury feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0A0A0B;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222226;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #D4AF37;
+      }
+      .font-serif-italic {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body class="bg-dark-bg text-neutral-100 antialiased font-sans">
+
+    <!-- 1. SPLASH LAUNCH LOADER -->
+    <div id="splash-loader" class="fixed inset-0 bg-dark-bg z-50 flex flex-col items-center justify-center transition-all duration-1000">
+      <div class="text-center space-y-6">
+        <div class="font-serif text-5xl md:text-7xl font-light tracking-[0.15em] text-white select-none">
+          EFES<span class="text-gold">.</span>
+        </div>
+        <div class="w-32 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto"></div>
+        <p class="font-mono text-[9px] text-neutral-400 tracking-[0.4em] uppercase">MILANO • ITALY</p>
+      </div>
+    </div>
+
+    <!-- 2. NAVBAR (LOCALIZED IN IT / EN) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-dark-bg/85 backdrop-blur-md border-b border-dark-border transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#home" onclick="switchPage('home')" class="hover:opacity-90 transition-opacity flex items-center gap-2">
+          <span class="font-serif text-2xl font-light tracking-[0.1em] text-white">EFES<span class="text-gold">.</span></span>
+          <span class="font-mono text-[8px] text-neutral-400 tracking-[0.2em] border-l border-neutral-700 pl-2">ATELIER MILANO</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6">
+          <button onclick="switchPage('home')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-gold active-page" data-page-id="home">HOME</button>
+          <button onclick="switchPage('sofas')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="sofas" id="nav-btn-sofas">DIVANI</button>
+          <button onclick="switchPage('chairs')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="chairs" id="nav-btn-chairs">SEDIE</button>
+          <button onclick="switchPage('boats')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="boats" id="nav-btn-boats">NAUTICA</button>
+          <button onclick="switchPage('automotive')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="automotive" id="nav-btn-automotive">AUTOMOTIVE</button>
+          <button onclick="switchPage('about')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="about" id="nav-btn-about">ATELIER</button>
+          <button onclick="switchPage('faq')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="faq" id="nav-btn-faq">FAQ</button>
+          <button onclick="switchPage('contact')" class="nav-link font-mono text-[10px] tracking-widest uppercase hover:text-gold transition-colors text-neutral-400" data-page-id="contact" id="nav-btn-contact">CONTATTI</button>
+        </nav>
+
+        <!-- Navbar Controls -->
+        <div class="flex items-center gap-4">
+          <!-- Language Switcher -->
+          <div class="flex items-center bg-neutral-900 p-0.5 rounded border border-neutral-800 text-[9px] font-mono font-semibold">
+            <button onclick="setLanguage('it')" id="lang-it" class="px-2 py-1 rounded bg-gold text-white shadow-sm transition-all">IT</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded text-neutral-500 hover:text-white transition-all">EN</button>
+          </div>
+
+          <!-- CTA Button -->
+          <button onclick="switchPage('contact')" class="hidden sm:inline-block border border-gold hover:bg-gold hover:text-white text-gold px-4 py-1.5 rounded font-mono text-[10px] tracking-wider font-semibold uppercase transition-all duration-300" id="btn-estimate">
+            PREVENTIVO SARTORIALE
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2 text-neutral-400 hover:text-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- MOBILE DRAWER MENU -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-dark-bg/95 backdrop-blur-lg hidden flex-col justify-between pt-24 px-6 pb-8 transition-all duration-300">
+      <div class="flex flex-col gap-4 mt-4">
+        <span class="font-mono text-[8px] tracking-[0.3em] text-neutral-500 uppercase" id="m-dir">RUBRICA ATELIER</span>
+        <button onclick="switchPage('home'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900">Home</button>
+        <button onclick="switchPage('sofas'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-sofas">Divani</button>
+        <button onclick="switchPage('chairs'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-chairs">Sedie</button>
+        <button onclick="switchPage('boats'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-boats">Nautica</button>
+        <button onclick="switchPage('automotive'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-automotive">Automotive</button>
+        <button onclick="switchPage('about'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-about">Atelier</button>
+        <button onclick="switchPage('faq'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-faq">FAQ</button>
+        <button onclick="switchPage('contact'); toggleMobileMenu();" class="text-left font-serif text-3xl font-light text-neutral-200 py-1 border-b border-neutral-900" id="m-btn-contact">Contatti</button>
+      </div>
+
+      <!-- Mobile Language Switcher inside drawer -->
+      <div class="flex flex-col gap-3 mt-4 border-t border-neutral-900 pt-4">
+        <span class="font-mono text-[8px] tracking-[0.3em] text-neutral-500 uppercase block">LINGUA / LANGUAGE</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="setLanguage('it'); toggleMobileMenu();" id="m-lang-it" class="px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all bg-gold text-white shadow-sm w-full text-center">ITALIANO</button>
+          <button onclick="setLanguage('en'); toggleMobileMenu();" id="m-lang-en" class="px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all text-neutral-400 hover:text-white w-full text-center">ENGLISH</button>
+        </div>
+      </div>
+
+      <div class="border-t border-neutral-900 pt-6">
+        <span class="font-mono text-[8px] tracking-[0.3em] text-neutral-500 uppercase block mb-2" id="m-hq">SEDE DELL'ATELIER</span>
+        <p class="text-xs text-neutral-400 font-light font-mono">Via Monte Napoleone 8, Milano, IT</p>
+      </div>
+    </div>
+
+
+    <!-- 3. PAGE CONTENT WRAPPER -->
+    <main class="pt-16 min-h-screen">
+
+      <!-- ==================== HOME PAGE ==================== -->
+      <section id="page-home" class="page-tab active">
+        
+        <!-- Hero Section -->
+        <section class="relative h-[85vh] flex items-center bg-black overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-transparent z-10"></div>
+          <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1920&q=80" alt="EFES Studio Hero" class="w-full h-full object-cover opacity-60" referrerPolicy="no-referrer">
+          </div>
+          <div class="relative z-20 max-w-7xl mx-auto px-4 md:px-8 space-y-6">
+            <span class="font-mono text-[9px] text-gold tracking-[0.4em] uppercase block" id="hero-tag">ECCELLENZA ITALIANA</span>
+            <h1 class="font-serif text-4xl md:text-7xl font-light text-white tracking-tight leading-none max-w-4xl" id="hero-title">
+              Artigianato di Lusso e <span class="font-serif-italic text-gold">Precisione</span>
+            </h1>
+            <p class="text-neutral-300 font-light text-sm md:text-lg max-w-xl font-sans" id="hero-desc">
+              Interni in pelle su misura per piccole imbarcazioni, abitacoli d’auto d’epoca, divani e sedute di design realizzati a Milano.
+            </p>
+            <div class="pt-4 flex flex-wrap gap-4">
+              <button onclick="switchPage('contact')" class="bg-gold hover:bg-gold-hover text-white px-6 py-3 rounded font-mono text-[10px] tracking-widest font-semibold uppercase transition-all duration-300" id="hero-cta-estim">
+                PREVENTIVO SARTORIALE
+              </button>
+              <button onclick="scrollToSection('home-portfolio')" class="border border-white/20 hover:border-white text-white px-6 py-3 rounded font-mono text-[10px] tracking-widest font-semibold uppercase transition-all" id="hero-cta-works">
+                SCOPRI LE OPERE ↓
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Category Navigation Cards -->
+        <section class="py-20 max-w-7xl mx-auto px-4 md:px-8">
+          <div class="text-center mb-12">
+            <span class="font-mono text-[9px] text-gold tracking-[0.3em] uppercase block mb-2" id="cat-nav-tag">LE NOSTRE DIVISIONI</span>
+            <h2 class="font-serif text-3xl md:text-5xl font-light" id="cat-nav-title">Capolavori di Tappezzeria</h2>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1: Sofas -->
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden hover:border-gold/30 transition-all duration-300 group">
+              <div class="h-48 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=600&q=80" alt="Sofas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer">
+                <div class="absolute top-3 right-3 bg-neutral-900/90 text-gold font-mono text-[8px] tracking-widest px-2.5 py-1 rounded border border-gold/20">DIVANI</div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-sans text-lg font-medium mb-2 text-white" id="cat-card-sofas-title">Divani di Lusso</h3>
+                <p class="text-xs text-neutral-400 font-light mb-4" id="cat-card-sofas-desc">Riparazione fusti, rispessoramento imbottiture e rivestimenti in pelle toscana.</p>
+                <button onclick="switchPage('sofas')" class="text-gold font-mono text-[9px] tracking-widest uppercase hover:text-white transition-colors">SCOPRI DI PIÙ →</button>
+              </div>
+            </div>
+
+            <!-- Card 2: Chairs -->
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden hover:border-gold/30 transition-all duration-300 group">
+              <div class="h-48 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=600&q=80" alt="Chairs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer">
+                <div class="absolute top-3 right-3 bg-neutral-900/90 text-gold font-mono text-[8px] tracking-widest px-2.5 py-1 rounded border border-gold/20">SEDIE</div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-sans text-lg font-medium mb-2 text-white" id="cat-card-chairs-title">Sedie e Poltrone</h3>
+                <p class="text-xs text-neutral-400 font-light mb-4" id="cat-card-chairs-desc">Rifacimento sedute ergonomiche moderne ed d'epoca cucite a mano.</p>
+                <button onclick="switchPage('chairs')" class="text-gold font-mono text-[9px] tracking-widest uppercase hover:text-white transition-colors">SCOPRI DI PIÙ →</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Boats -->
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden hover:border-gold/30 transition-all duration-300 group">
+              <div class="h-48 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=600&q=80" alt="Marine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer">
+                <div class="absolute top-3 right-3 bg-neutral-900/90 text-gold font-mono text-[8px] tracking-widest px-2.5 py-1 rounded border border-gold/20">NAUTICA</div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-sans text-lg font-medium mb-2 text-white" id="cat-card-boats-title">Imbarcazioni e Nautica</h3>
+                <p class="text-xs text-neutral-400 font-light mb-4" id="cat-card-boats-desc">Cuscineria prendisole idrorepellente, moquette marina e interni cabine.</p>
+                <button onclick="switchPage('boats')" class="text-gold font-mono text-[9px] tracking-widest uppercase hover:text-white transition-colors">SCOPRI DI PIÙ →</button>
+              </div>
+            </div>
+
+            <!-- Card 4: Automotive -->
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden hover:border-gold/30 transition-all duration-300 group">
+              <div class="h-48 overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80" alt="Automotive" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer">
+                <div class="absolute top-3 right-3 bg-neutral-900/90 text-gold font-mono text-[8px] tracking-widest px-2.5 py-1 rounded border border-gold/20">AUTO</div>
+              </div>
+              <div class="p-6">
+                <h3 class="font-sans text-lg font-medium mb-2 text-white" id="cat-card-auto-title">Selleria Automotive</h3>
+                <p class="text-xs text-neutral-400 font-light mb-4" id="cat-card-auto-desc">Restauro sedili in pelle d'epoca, rivestimento volanti e tappeti coordinati.</p>
+                <button onclick="switchPage('automotive')" class="text-gold font-mono text-[9px] tracking-widest uppercase hover:text-white transition-colors">SCOPRI DI PIÙ →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Planning and Sketches section (with beautiful Planning Photos) -->
+        <section class="py-24 border-t border-neutral-900 bg-black/40">
+          <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+              <div>
+                <span class="font-mono text-[9px] text-gold tracking-[0.3em] uppercase block mb-3" id="plan-section-tag">FASE OPERATIVA</span>
+                <h2 class="font-serif text-3xl md:text-5xl font-light" id="plan-section-title">Disegno e Pianificazione Sartoriale</h2>
+              </div>
+              <p class="text-neutral-400 font-light text-sm md:text-base max-w-md font-sans" id="plan-section-desc">
+                Dalla precisione delle dime fisiche millimetriche al controllo dei pellami toscani, ogni nostra opera di selleria inizia su un tavolo da disegno.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Planning photo 1 -->
+              <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group hover:border-gold/30 transition-all duration-300">
+                <div class="aspect-video overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Planning 1" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" referrerPolicy="no-referrer">
+                  <div class="absolute top-3 left-3 bg-neutral-900/90 text-gold text-[10px] font-mono font-bold w-6 h-6 rounded-full flex items-center justify-center border border-gold/25">01</div>
+                </div>
+                <div class="p-6">
+                  <h4 class="font-sans text-sm font-semibold text-neutral-200 mb-1" id="plan-title-1">Mappatura e Dime di Taglio</h4>
+                  <p class="text-xs text-neutral-400 font-light font-sans" id="plan-desc-1">Rilevazione geometrica millimetrica dei telai di sedie, divani e cabine di barche.</p>
+                </div>
+              </div>
+
+              <!-- Planning photo 2 -->
+              <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group hover:border-gold/30 transition-all duration-300">
+                <div class="aspect-video overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80" alt="Planning 2" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" referrerPolicy="no-referrer">
+                  <div class="absolute top-3 left-3 bg-neutral-900/90 text-gold text-[10px] font-mono font-bold w-6 h-6 rounded-full flex items-center justify-center border border-gold/25">02</div>
+                </div>
+                <div class="p-6">
+                  <h4 class="font-sans text-sm font-semibold text-neutral-200 mb-1" id="plan-title-2">Bozzetti e Studio Proporzioni</h4>
+                  <p class="text-xs text-neutral-400 font-light font-sans" id="plan-desc-2">Disegno artistico preliminare delle trame e l'ergonomia delle imbottiture.</p>
+                </div>
+              </div>
+
+              <!-- Planning photo 3 -->
+              <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group hover:border-gold/30 transition-all duration-300">
+                <div class="aspect-video overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1530018607912-eff2df114f11?auto=format&fit=crop&w=800&q=80" alt="Planning 3" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" referrerPolicy="no-referrer">
+                  <div class="absolute top-3 left-3 bg-neutral-900/90 text-gold text-[10px] font-mono font-bold w-6 h-6 rounded-full flex items-center justify-center border border-gold/25">03</div>
+                </div>
+                <div class="p-6">
+                  <h4 class="font-sans text-sm font-semibold text-neutral-200 mb-1" id="plan-title-3">Pianificazione dei Pellami</h4>
+                  <p class="text-xs text-neutral-400 font-light font-sans" id="plan-desc-3">Verifica e ispezione manuale delle pelli toscane per scartare minime imperfezioni.</p>
+                </div>
+              </div>
+
+              <!-- Planning photo 4 -->
+              <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group hover:border-gold/30 transition-all duration-300">
+                <div class="aspect-video overflow-hidden relative">
+                  <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Planning 4" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-102 transition-all duration-500" referrerPolicy="no-referrer">
+                  <div class="absolute top-3 left-3 bg-neutral-900/90 text-gold text-[10px] font-mono font-bold w-6 h-6 rounded-full flex items-center justify-center border border-gold/25">04</div>
+                </div>
+                <div class="p-6">
+                  <h4 class="font-sans text-sm font-semibold text-neutral-200 mb-1" id="plan-title-4">Modellazione Ergonomia</h4>
+                  <p class="text-xs text-neutral-400 font-light font-sans" id="plan-desc-4">Scansione e posizionamento digitale per sedili sportivi d'auto e cuscineria.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Portfolio Gallery Grid (Interactive on Page-Home) -->
+        <section id="home-portfolio" class="py-24 max-w-7xl mx-auto px-4 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-neutral-900 pb-8">
+            <div>
+              <span class="font-mono text-[9px] text-gold tracking-[0.3em] uppercase block mb-2" id="port-section-tag">IL PORTFOLIO</span>
+              <h2 class="font-serif text-3xl md:text-5xl font-light" id="port-section-title">Le Nostre Opere</h2>
+            </div>
+            
+            <!-- Dynamic Interactive Filter bar -->
+            <div class="flex flex-wrap gap-2 bg-neutral-950 p-1.5 rounded-lg border border-neutral-900" id="filter-bar">
+              <button onclick="filterGallery('all')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider bg-gold text-white font-semibold transition-all" data-filter="all" id="filter-all">Tutte</button>
+              <button onclick="filterGallery('sofas')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider text-neutral-400 hover:text-white transition-all" data-filter="sofas" id="filter-sofas">Divani</button>
+              <button onclick="filterGallery('chairs')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider text-neutral-400 hover:text-white transition-all" data-filter="chairs" id="filter-chairs">Sedie</button>
+              <button onclick="filterGallery('boats')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider text-neutral-400 hover:text-white transition-all" data-filter="boats" id="filter-boats">Nautica</button>
+              <button onclick="filterGallery('automotive')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider text-neutral-400 hover:text-white transition-all" data-filter="automotive" id="filter-automotive">Automotive</button>
+              <button onclick="filterGallery('before-after')" class="port-filter-btn px-4 py-1.5 rounded font-mono text-[9px] uppercase tracking-wider text-neutral-400 hover:text-white transition-all" data-filter="before-after" id="filter-before-after">Prima & Dopo</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Gallery Items -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+            <!-- Item 1 (Sofa) -->
+            <div class="gallery-item bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group" data-category="sofas">
+              <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=800&q=80" alt="Work 1" class="w-full h-56 object-cover" referrerPolicy="no-referrer">
+              <div class="p-6">
+                <span class="font-mono text-[8px] text-gold tracking-widest uppercase block mb-1" id="port-tag-1">DIVANI SU MISURA</span>
+                <h4 class="font-sans text-base font-semibold text-white mb-2" id="port-title-1">Divano Chesterfield Milano</h4>
+                <p class="text-xs text-neutral-400 font-light" id="port-desc-1">Rivestimento capitonné artigianale in pelle toscana conciata al vegetale.</p>
+              </div>
+            </div>
+
+            <!-- Item 2 (Chair) -->
+            <div class="gallery-item bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group" data-category="chairs">
+              <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80" alt="Work 2" class="w-full h-56 object-cover" referrerPolicy="no-referrer">
+              <div class="p-6">
+                <span class="font-mono text-[8px] text-gold tracking-widest uppercase block mb-1" id="port-tag-2">SEDIE</span>
+                <h4 class="font-sans text-base font-semibold text-white mb-2" id="port-title-2">Sedia Lounge in Pelle</h4>
+                <p class="text-xs text-neutral-400 font-light" id="port-desc-2">Struttura metallica rivestita con pelli toscane spessorate cucite a mano.</p>
+              </div>
+            </div>
+
+            <!-- Item 3 (Boat) -->
+            <div class="gallery-item bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group" data-category="boats">
+              <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=800&q=80" alt="Work 3" class="w-full h-56 object-cover" referrerPolicy="no-referrer">
+              <div class="p-6">
+                <span class="font-mono text-[8px] text-gold tracking-widest uppercase block mb-1" id="port-tag-3">NAUTICA</span>
+                <h4 class="font-sans text-base font-semibold text-white mb-2" id="port-title-3">Cuscineria Riva Speedboat</h4>
+                <p class="text-xs text-neutral-400 font-light" id="port-desc-3">Prendisole antimuffa e idrorepellenti resistenti ad alta salinità marine.</p>
+              </div>
+            </div>
+
+            <!-- Item 4 (Automotive) -->
+            <div class="gallery-item bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group" data-category="automotive">
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Work 4" class="w-full h-56 object-cover" referrerPolicy="no-referrer">
+              <div class="p-6">
+                <span class="font-mono text-[8px] text-gold tracking-widest uppercase block mb-1" id="port-tag-4">AUTOMOTIVE</span>
+                <h4 class="font-sans text-base font-semibold text-white mb-2" id="port-title-4">Selleria Porsche 911</h4>
+                <p class="text-xs text-neutral-400 font-light" id="port-desc-4">Restauro filologico interni, cuscini in lattice naturale e cuciture storiche.</p>
+              </div>
+            </div>
+
+            <!-- Item 5 (Before/After) -->
+            <div class="gallery-item bg-dark-card border border-neutral-900 rounded-xl overflow-hidden group" data-category="before-after">
+              <img src="https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&w=800&q=80" alt="Work 5" class="w-full h-56 object-cover" referrerPolicy="no-referrer">
+              <div class="p-6">
+                <span class="font-mono text-[8px] text-gold tracking-widest uppercase block mb-1" id="port-tag-5">PRIMA E DOPO</span>
+                <h4 class="font-sans text-base font-semibold text-white mb-2" id="port-title-5">Restauro Sedile Vintage</h4>
+                <p class="text-xs text-neutral-400 font-light" id="port-desc-5">Ricostruzione spugne deteriorate, stuccatura crepe e verniciatura originale.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+
+      <!-- ==================== PAGE: SOFAS ==================== -->
+      <section id="page-sofas" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="s-tag">DIVISIONE DIVANI DI LUSSO</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-4" id="s-title">Restauro e Tappezzeria <span class="font-serif-italic text-gold">Divani</span></h2>
+          <p class="text-neutral-300 font-sans font-light max-w-3xl mb-12" id="s-desc">
+            Siamo specializzati nel rifacimento completo di divani di design contemporanei o vintage. Ripristiniamo l'originaria densità delle sedute e realizziamo rivestimenti in pelle o velluti pregiati su misura.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-dark-card border border-neutral-900 p-8 rounded-2xl flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-light text-white mb-4" id="s-feat-1-title">Saper Fare Sartoriale</h3>
+                <p class="text-sm text-neutral-400 font-sans font-light leading-relaxed mb-6" id="s-feat-1-desc">
+                  I fusti vengono analizzati e rinforzati con legno di faggio stagionato. Sostituiamo le cinghie elastiche incrociate e posiamo imbottiture anallergiche a memoria di forma.
+                </p>
+              </div>
+              <ul class="space-y-2 text-xs font-mono text-gold font-semibold">
+                <li>• PELLAMI TOSCANI TRATTATI A MANO</li>
+                <li>• CUCITURE INTRAPPOLATE SARTORIALI</li>
+                <li>• STRUTTURE IN LEGNO GARANTITE</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden h-72 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1200&q=80" alt="Chesterfield" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: CHAIRS ==================== -->
+      <section id="page-chairs" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="c-tag">DIVISIONE SEDIE E POLTRONE</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-4" id="c-title">Sedute d'Eccellenza ed <span class="font-serif-italic text-gold">Ergonomia</span></h2>
+          <p class="text-neutral-300 font-sans font-light max-w-3xl mb-12" id="c-desc">
+            Dalla sedia moderna alle grandi poltrone storiche da ufficio o relax, modifichiamo l’ergonomia interna per assecondare la perfetta postura del corpo, cucendo rivestimenti con precisione artigianale millimetrica.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="rounded-2xl overflow-hidden h-72 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1200&q=80" alt="Lounge Chair" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+            </div>
+            <div class="bg-dark-card border border-neutral-900 p-8 rounded-2xl flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-light text-white mb-4" id="c-feat-1-title">Comfort Posturale</h3>
+                <p class="text-sm text-neutral-400 font-sans font-light leading-relaxed mb-6" id="c-feat-1-desc">
+                  Progettiamo le imbottiture integrando lattice naturale biologico e schiume Calipore a celle aperte per offrire un appoggio soffice ma portante a lungo termine.
+                </p>
+              </div>
+              <ul class="space-y-2 text-xs font-mono text-gold font-semibold">
+                <li>• CUCITURE INTERAMENTE FATTE A MANO</li>
+                <li>• REGOLAZIONE TENSIONE FILO CALIBRATA</li>
+                <li>• PROGETTAZIONE ERGONOMICA AVANZATA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: BOATS ==================== -->
+      <section id="page-boats" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="b-tag">DIVISIONE NAUTICA E IMBARCAZIONI</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-4" id="b-title">Interni e Selleria per <span class="font-serif-italic text-gold">Imbarcazioni</span></h2>
+          <p class="text-neutral-300 font-sans font-light max-w-3xl mb-12" id="b-desc">
+            Ingegneria marina e design italiano uniti. Realizziamo prendisole con materiali brevettati idrorepellenti, pannelli, rivestimenti cielini in Alcantara e moquette speciali per l'uso in mare aperto.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="bg-dark-card border border-neutral-900 p-8 rounded-2xl flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-light text-white mb-4" id="b-feat-1-title">Sotto il Sole e Salsedine</h3>
+                <p class="text-sm text-neutral-400 font-sans font-light leading-relaxed mb-6" id="b-feat-1-desc">
+                  I filati usati per le cuciture sono in PTFE Gore ad altissimo spessore, completamente immuni alle muffe e alle degradazioni dei raggi ultravioletti solari.
+                </p>
+              </div>
+              <ul class="space-y-2 text-xs font-mono text-gold font-semibold">
+                <li>• FILO SPECIALE PTFE IDROFOBICO</li>
+                <li>• GOMMA AD ASCIUGATURA RAPIDA CALIPORE</li>
+                <li>• PROGETTATO PER RESISTERE ALL'UMIDITÀ</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl overflow-hidden h-72 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1569263979104-865ab7cd8d13?auto=format&fit=crop&w=1200&q=80" alt="Boat Interior" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: AUTOMOTIVE ==================== -->
+      <section id="page-automotive" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="a-tag">DIVISIONE AUTO STORICHE & SPORTIVE</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-4" id="a-title">Selleria e Restauro Abitacoli <span class="font-serif-italic text-gold">d'Epoca</span></h2>
+          <p class="text-neutral-300 font-sans font-light max-w-3xl mb-12" id="a-desc">
+            Restauro filologico e ricostruzione completa di sedili, cruscotti, volanti, cielini e tappeti coordinati per prestigiose auto sportive e storiche a Milano.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="rounded-2xl overflow-hidden h-72 md:h-auto">
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80" alt="Classic Car Interior" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+            </div>
+            <div class="bg-dark-card border border-neutral-900 p-8 rounded-2xl flex flex-col justify-between">
+              <div>
+                <h3 class="font-serif text-2xl font-light text-white mb-4" id="a-feat-1-title">Rispetto Storico ASI</h3>
+                <p class="text-sm text-neutral-400 font-sans font-light leading-relaxed mb-6" id="a-feat-1-desc">
+                  Utilizziamo esclusivamente imbottiture storiche in crine o fibre naturali, trame e finiture originali dell'epoca per garantire la massima certificazione d'omologazione ASI.
+                </p>
+              </div>
+              <ul class="space-y-2 text-xs font-mono text-gold font-semibold">
+                <li>• PELLAMI ORIGINALI DI MARANELLO / PORSCHE</li>
+                <li>• CUCE ARTIGIANALI FATTE CON TRADIZIONE</li>
+                <li>• VOLANTI RIVESTITI SARTORIALMENTE</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: ABOUT ==================== -->
+      <section id="page-about" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="ab-tag">L'ATELIER EFES STUDIO</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-4" id="ab-title">Eredità di Saper Fare <span class="font-serif-italic text-gold">Italiano</span></h2>
+          <p class="text-neutral-300 font-sans font-light max-w-3xl mb-12" id="ab-desc">
+            Fondata sul principio dell’eccellenza artigianale assoluta, EFES Studio fonde tradizioni generazionali di lavorazione della pelle con moderni standard di ingegneria navale e d'arredo di lusso.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-dark-card border border-neutral-900 p-6 rounded-xl text-center">
+              <span class="font-serif text-4xl text-gold font-extralight block mb-2">25+</span>
+              <h4 class="font-mono text-[10px] text-neutral-300 uppercase tracking-wider mb-2" id="ab-stat-1">Anni di Attività</h4>
+              <p class="text-xs text-neutral-400 font-light" id="ab-stat-1-desc">Un quarto di secolo dedicato alla perfezione della selleria.</p>
+            </div>
+            <div class="bg-dark-card border border-neutral-900 p-6 rounded-xl text-center">
+              <span class="font-serif text-4xl text-gold font-extralight block mb-2">1.200+</span>
+              <h4 class="font-mono text-[10px] text-neutral-300 uppercase tracking-wider mb-2" id="ab-stat-2">Progetti Completati</h4>
+              <p class="text-xs text-neutral-400 font-light" id="ab-stat-2-desc">Imbarcazioni, auto classiche, divani e arredi storici d'eccellenza.</p>
+            </div>
+            <div class="bg-dark-card border border-neutral-900 p-6 rounded-xl text-center">
+              <span class="font-serif text-4xl text-gold font-extralight block mb-2">100%</span>
+              <h4 class="font-mono text-[10px] text-neutral-300 uppercase tracking-wider mb-2" id="ab-stat-3">Made in Italy</h4>
+              <p class="text-xs text-neutral-400 font-light" id="ab-stat-3-desc">Pellami conciati al vegetale da storiche tannerie toscane.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: FAQ ==================== -->
+      <section id="page-faq" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="f-tag">DOMANDE E RISPOSTE</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-12" id="f-title">Approfondimenti sull'Atelier <span class="font-serif-italic text-gold">EFES</span></h2>
+          
+          <div class="max-w-3xl space-y-4">
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden">
+              <button onclick="toggleAccordion('faq-1')" class="w-full text-left p-6 font-sans font-medium text-white flex items-center justify-between hover:text-gold transition-colors">
+                <span id="q-1">Quali tipi di pelle utilizzate?</span>
+                <span class="text-gold">+</span>
+              </button>
+              <div id="faq-1" class="hidden p-6 pt-0 text-neutral-400 font-light text-sm border-t border-neutral-950">
+                <span id="a-1">Utilizziamo esclusivamente pellame pieno fiore conciato al vegetale proveniente da storiche tannerie toscane e venete, oltre a speciali pellami nautici idrorepellenti certificati IMO.</span>
+              </div>
+            </div>
+
+            <div class="bg-dark-card border border-neutral-900 rounded-xl overflow-hidden">
+              <button onclick="toggleAccordion('faq-2')" class="w-full text-left p-6 font-sans font-medium text-white flex items-center justify-between hover:text-gold transition-colors">
+                <span id="q-2">Quanto tempo richiede la lavorazione?</span>
+                <span class="text-gold">+</span>
+              </button>
+              <div id="faq-2" class="hidden p-6 pt-0 text-neutral-400 font-light text-sm border-t border-neutral-950">
+                <span id="a-2">Essendo opere interamente realizzate a mano, le tempistiche ordinarie variano da 4 a 8 settimane per divani o sedie complessi, ed estendersi per refitting completi di barche o interni auto storiche.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== PAGE: CONTACT ==================== -->
+      <section id="page-contact" class="page-tab">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-16">
+          <span class="font-mono text-[10px] text-gold tracking-[0.3em] uppercase block mb-3" id="co-tag">CONTATTI</span>
+          <h2 class="font-serif text-3xl md:text-5xl font-light mb-12" id="co-title">Avvia la Tua Creazione su <span class="font-serif-italic text-gold">Misura</span></h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Form -->
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="bg-dark-card border border-neutral-900 p-8 rounded-2xl space-y-6">
+              <div>
+                <label class="block font-mono text-[10px] tracking-wider text-neutral-400 uppercase mb-2" id="form-name">NOME COMPLETO</label>
+                <input type="text" required class="w-full bg-dark-input border border-neutral-800 rounded px-4 py-3 text-sm text-white focus:border-gold focus:outline-none transition-colors">
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] tracking-wider text-neutral-400 uppercase mb-2" id="form-email">EMAIL</label>
+                <input type="email" required class="w-full bg-dark-input border border-neutral-800 rounded px-4 py-3 text-sm text-white focus:border-gold focus:outline-none transition-colors">
+              </div>
+              <div>
+                <label class="block font-mono text-[10px] tracking-wider text-neutral-400 uppercase mb-2" id="form-message">DETTAGLI DELLA TUA OPERA (MISURE, AUTO O BARCA)</label>
+                <textarea required rows="4" class="w-full bg-dark-input border border-neutral-800 rounded px-4 py-3 text-sm text-white focus:border-gold focus:outline-none transition-colors"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-gold hover:bg-gold-hover text-white py-3 rounded font-mono text-xs tracking-widest font-semibold uppercase transition-all" id="form-submit">INVIA RICHIESTA</button>
+              <div id="form-success-msg" class="hidden text-center text-xs font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-950/20 py-3 rounded"></div>
+            </form>
+
+            <!-- Direct details -->
+            <div class="space-y-8 flex flex-col justify-between">
+              <div class="space-y-6">
+                <div>
+                  <h4 class="font-mono text-[10px] tracking-wider text-gold uppercase mb-2" id="dir-line-tag">LINEA DIRETTA CON L’ATELIER</h4>
+                  <p class="text-neutral-300 font-sans font-light">Contattaci direttamente o inviaci dettagli e foto delle realizzazioni per ottenere un preventivo di massima.</p>
+                </div>
+                <div>
+                  <h4 class="font-mono text-[10px] tracking-wider text-neutral-500 uppercase mb-1" id="c-phone">TELEFONO</h4>
+                  <p class="text-white font-mono text-lg font-light">+39 02 4545 889</p>
+                </div>
+                <div>
+                  <h4 class="font-mono text-[10px] tracking-wider text-neutral-500 uppercase mb-1" id="c-email">EMAIL</h4>
+                  <p class="text-white font-mono text-lg font-light font-sans"><a href="mailto:info@efes-studio.it" class="hover:text-gold transition-colors">info@efes-studio.it</a></p>
+                </div>
+              </div>
+
+              <!-- Direct WhatsApp floating button effect -->
+              <a href="https://wa.me/923557181347" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-emerald-900/40 border border-emerald-500/30 hover:border-emerald-500 text-white p-4 rounded-xl transition-all group">
+                <span class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></span>
+                <div>
+                  <p class="font-mono text-[10px] text-neutral-300 uppercase tracking-wider" id="wa-btn-tag">CHAT WHATSAPP</p>
+                  <p class="text-sm font-sans font-semibold text-emerald-400 group-hover:text-emerald-300 transition-colors" id="wa-btn-desc">Avvia chat diretta con l'artigiano</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+
+    <!-- 4. FOOTER (LOCALIZED) -->
+    <footer class="bg-black/90 border-t border-neutral-900 py-12 text-neutral-400 font-sans font-light text-xs mt-20">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="font-serif text-lg font-light tracking-[0.1em] text-white">EFES<span class="text-gold">.</span></span>
+          <p class="mt-2 text-[11px] font-mono" id="f-copy">© 2026 EFES Studio Milano. Tutti i diritti riservati.</p>
+        </div>
+        <div class="flex gap-6 font-mono text-[9px] uppercase tracking-wider">
+          <a href="#home" onclick="switchPage('home')" class="hover:text-gold transition-colors">HOME</a>
+          <a href="#about" onclick="switchPage('about')" class="hover:text-gold transition-colors">ATELIER</a>
+          <a href="#contact" onclick="switchPage('contact')" class="hover:text-gold transition-colors">CONTATTI</a>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- VANILLA JAVASCRIPT: LANGUAGE, ACCORDIONS, TABS & INTERACTIVITY -->
+    <script>
+      // 1. Language dictionary
+      const translations = {
+        it: {
+          "hero-tag": "ECCELLENZA ARTIGIANALE ITALIANA",
+          "hero-title": "Artigianato di Lusso e <span class='font-serif-italic text-gold'>Precisione</span>",
+          "hero-desc": "Interni in pelle su misura per piccole imbarcazioni, abitacoli d’auto d’epoca, divani e sedute di design realizzati a Milano.",
+          "hero-cta-estim": "PREVENTIVO SARTORIALE",
+          "hero-cta-works": "SCOPRI LE OPERE ↓",
+          
+          "cat-nav-tag": "LE NOSTRE DIVISIONI",
+          "cat-nav-title": "Capolavori di Tappezzeria",
+          "cat-card-sofas-title": "Divani di Lusso",
+          "cat-card-sofas-desc": "Riparazione fusti, rispessoramento imbottiture e rivestimenti in pelle toscana.",
+          "cat-card-chairs-title": "Sedie e Poltrone",
+          "cat-card-chairs-desc": "Rifacimento sedute ergonomiche moderne ed d'epoca cucite a mano.",
+          "cat-card-boats-title": "Imbarcazioni e Nautica",
+          "cat-card-boats-desc": "Cuscineria prendisole idrorepellente, moquette marina e interni cabine.",
+          "cat-card-auto-title": "Selleria Automotive",
+          "cat-card-auto-desc": "Restauro sedili in pelle d'epoca, rivestimento volanti e tappeti coordinati.",
+          
+          "plan-section-tag": "FASE OPERATIVA",
+          "plan-section-title": "Disegno e Pianificazione Sartoriale",
+          "plan-section-desc": "Dalla precisione delle dime fisiche millimetriche al controllo dei pellami toscani, ogni nostra opera di selleria inizia su un tavolo da disegno.",
+          "plan-title-1": "Mappatura e Dime di Taglio",
+          "plan-desc-1": "Rilevazione geometrica millimetrica dei telai di sedie, divani e cabine di barche.",
+          "plan-title-2": "Bozzetti e Studio Proporzioni",
+          "plan-desc-2": "Disegno artistico preliminare delle trame e l'ergonomia delle imbottiture.",
+          "plan-title-3": "Pianificazione dei Pellami",
+          "plan-desc-3": "Verifica e ispezione manuale delle pelli toscane per scartare minime imperfezioni.",
+          "plan-title-4": "Modellazione Ergonomia",
+          "plan-desc-4": "Scansione e posizionamento digitale per sedili sportivi d'auto e cuscineria.",
+          
+          "port-section-tag": "IL PORTFOLIO",
+          "port-section-title": "Le Nostre Opere",
+          "port-tag-1": "DIVANI SU MISURA",
+          "port-title-1": "Divano Chesterfield Milano",
+          "port-desc-1": "Rivestimento capitonné artigianale in pelle toscana conciata al vegetale.",
+          "port-tag-2": "SEDIE",
+          "port-title-2": "Sedia Lounge in Pelle",
+          "port-desc-2": "Struttura metallica rivestita con pelli toscane spessorate cucite a mano.",
+          "port-tag-3": "NAUTICA",
+          "port-title-3": "Cuscineria Riva Speedboat",
+          "port-desc-3": "Prendisole antimuffa e idrorepellenti resistenti ad alta salinità marine.",
+          "port-tag-4": "AUTOMOTIVE",
+          "port-title-4": "Selleria Porsche 911",
+          "port-desc-4": "Restauro filologico interni, cuscini in lattice naturale e cuciture storiche.",
+          "port-tag-5": "PRIMA E DOPO",
+          "port-title-5": "Restauro Sedile Vintage",
+          "port-desc-5": "Ricostruzione spugne deteriorate, stuccatura crepe e verniciatura originale.",
+          
+          "s-tag": "DIVISIONE DIVANI DI LUSSO",
+          "s-title": "Restauro e Tappezzeria <span class='font-serif-italic text-gold'>Divani</span>",
+          "s-desc": "Siamo specializzati nel rifacimento completo di divani di design contemporanei o vintage. Ripristiniamo l'originaria densità delle sedute e realizziamo rivestimenti in pelle o velluti pregiati su misura.",
+          "s-feat-1-title": "Saper Fare Sartoriale",
+          "s-feat-1-desc": "I fusti vengono analizzati e rinforzati con legno di faggio stagionato. Sostituiamo le cinghie elastiche incrociate e posiamo imbottiture anallergiche a memoria di forma.",
+          
+          "c-tag": "DIVISIONE SEDIE E POLTRONE",
+          "c-title": "Sedute d'Eccellenza ed <span class='font-serif-italic text-gold'>Ergonomia</span>",
+          "c-desc": "Dalla sedia moderna alle grandi poltrone storiche da ufficio o relax, modifichiamo l’ergonomia interna per assecondare la perfetta postura del corpo, cucendo rivestimenti con precisione artigianale millimetrica.",
+          "c-feat-1-title": "Comfort Posturale",
+          "c-feat-1-desc": "Progettiamo le imbottiture integrando lattice naturale biologico e schiume Calipore a celle aperte per offrire un appoggio soffice ma portante a lungo termine.",
+          
+          "b-tag": "DIVISIONE NAUTICA E IMBARCAZIONI",
+          "b-title": "Interni e Selleria per <span class='font-serif-italic text-gold'>Imbarcazioni</span>",
+          "b-desc": "Ingegneria marina e design italiano uniti. Realizziamo prendisole con materiali brevettati idrorepellenti, pannelli, rivestimenti cielini in Alcantara e moquette speciali per l'uso in mare aperto.",
+          "b-feat-1-title": "Sotto il Sole e Salsedine",
+          "b-feat-1-desc": "I filati usati per le cuciture sono in PTFE Gore ad altissimo spessore, completamente immuni alle muffe e alle degradazioni dei raggi ultravioletti solari.",
+          
+          "a-tag": "DIVISIONE AUTO STORICHE & SPORTIVE",
+          "a-title": "Selleria e Restauro Abitacoli <span class='font-serif-italic text-gold'>d'Epoca</span>",
+          "a-desc": "Restauro filologico e ricostruzione completa di sedili, cruscotti, volanti, cielini e tappeti coordinati per prestigiose auto sportive e storiche a Milano.",
+          "a-feat-1-title": "Rispetto Storico ASI",
+          "a-feat-1-desc": "Utilizziamo esclusivamente imbottiture storiche in crine o fibre naturali, trame e finiture originali dell'epoca per garantire la massima certificazione d'omologazione ASI.",
+          
+          "ab-tag": "L'ATELIER EFES STUDIO",
+          "ab-title": "Eredità di Saper Fare <span class='font-serif-italic text-gold'>Italiano</span>",
+          "ab-desc": "Fondata sul principio dell’eccellenza artigianale assoluta, EFES Studio fonde tradizioni generazionali di lavorazione della pelle con moderni standard di ingegneria navale e d'arredo di lusso.",
+          "ab-stat-1": "Anni di Attività",
+          "ab-stat-1-desc": "Un quarto di secolo dedicato alla perfezione della selleria.",
+          "ab-stat-2": "Progetti Completati",
+          "ab-stat-2-desc": "Imbarcazioni, auto classiche, divani e arredi storici d'eccellenza.",
+          "ab-stat-3": "Made in Italy",
+          "ab-stat-3-desc": "Pellami conciati al vegetale da storiche tannerie toscane.",
+          
+          "f-tag": "DOMANDE E RISPOSTE",
+          "f-title": "Approfondimenti sull'Atelier <span class='font-serif-italic text-gold'>EFES</span>",
+          "q-1": "Quali tipi di pelle utilizzate?",
+          "a-1": "Utilizziamo esclusivamente pellame pieno fiore conciato al vegetale proveniente da storiche tannerie toscane e venete, oltre a speciali pellami nautici idrorepellenti certificati IMO.",
+          "q-2": "Quanto tempo richiede la lavorazione?",
+          "a-2": "Essendo opere interamente realizzate a mano, le tempistiche ordinarie variano da 4 a 8 settimane per divani o sedie complessi, ed estendersi per refitting completi di barche o interni auto storiche.",
+          
+          "co-tag": "CONTATTI",
+          "co-title": "Avvia la Tua Creazione su <span class='font-serif-italic text-gold'>Misura</span>",
+          "form-name": "NOME COMPLETO",
+          "form-email": "EMAIL",
+          "form-message": "DETTAGLI DELLA TUA OPERA (MISURE, AUTO O BARCA)",
+          "form-submit": "INVIA RICHIESTA",
+          "dir-line-tag": "LINEA DIRETTA CON L’ATELIER",
+          "c-phone": "TELEFONO",
+          "c-email": "EMAIL",
+          "wa-btn-tag": "CHAT WHATSAPP",
+          "wa-btn-desc": "Avvia chat diretta con l'artigiano",
+          "f-copy": "© 2026 EFES Studio Milano. Tutti i diritti riservati.",
+          
+          // Menu buttons & tags
+          "btn-estimate": "PREVENTIVO SARTORIALE",
+          "m-dir": "RUBRICA ATELIER",
+          "m-hq": "SEDE DELL'ATELIER",
+          "nav-btn-sofas": "DIVANI",
+          "nav-btn-chairs": "SEDIE",
+          "nav-btn-boats": "NAUTICA",
+          "nav-btn-automotive": "AUTOMOTIVE",
+          "nav-btn-about": "ATELIER",
+          "nav-btn-faq": "FAQ",
+          "nav-btn-contact": "CONTATTI",
+          "m-btn-sofas": "Divani",
+          "m-btn-chairs": "Sedie",
+          "m-btn-boats": "Nautica",
+          "m-btn-automotive": "Automotive",
+          "m-btn-about": "Atelier",
+          "m-btn-faq": "FAQ",
+          "m-btn-contact": "Contatti",
+          "filter-all": "Tutte",
+          "filter-sofas": "Divani",
+          "filter-chairs": "Sedie",
+          "filter-boats": "Nautica",
+          "filter-automotive": "Automotive",
+          "filter-before-after": "Prima & Dopo"
+        },
+        en: {
+          "hero-tag": "ITALIAN ARTISANAL EXCELLENCE",
+          "hero-title": "Luxury Craftsmanship & <span class='font-serif-italic text-gold'>Precision</span>",
+          "hero-desc": "Bespoke leather interiors for small boats, classic car cockpits, designer sofas and premium chairs hand-tailored in Milan.",
+          "hero-cta-estim": "BESPOKE ESTIMATE",
+          "hero-cta-works": "DISCOVER WORKS ↓",
+          
+          "cat-nav-tag": "OUR OUTLETS",
+          "cat-nav-title": "Masterpieces of Leathercraft",
+          "cat-card-sofas-title": "Luxury Sofas",
+          "cat-card-sofas-desc": "Frame repairs, premium repadding, and handcrafted wrapping in fine Tuscan leather.",
+          "cat-card-chairs-title": "Chairs & Armchairs",
+          "cat-card-chairs-desc": "Ergonomic remodeling of contemporary and vintage chairs sewn by hand.",
+          "cat-card-boats-title": "Boats & Marine Upholstery",
+          "cat-card-boats-desc": "Water-repellent sunbeds, cabin interior wood panel wraps, and marine carpets.",
+          "cat-card-auto-title": "Automotive Leathercraft",
+          "cat-card-auto-desc": "Historical car seat restoration, steering wheel wraps, and matching custom carpets.",
+          
+          "plan-section-tag": "OPERATIONAL PHASES",
+          "plan-section-title": "Sartorial Design & Planning",
+          "plan-section-desc": "From physical template mappings to strict raw leather checks, every single piece we craft begins on the design table.",
+          "plan-title-1": "Template Mappings & Molds",
+          "plan-desc-1": "Precision spatial geometry mapping of wood frames, antique chairs, and boat cockpits.",
+          "plan-title-2": "Sketches & Proportions",
+          "plan-desc-2": "Preliminary sketches and visual rendering of padding ergonomics and leather grains.",
+          "plan-title-3": "Leather Selection & Marks",
+          "plan-desc-3": "Strict visual inspection of Tuscan hides to isolate and exclude minor defects.",
+          "plan-title-4": "3D Volume Prototyping",
+          "plan-desc-4": "Digital scans and manual padding adjustments for sports seats and marine cushions.",
+          
+          "port-section-tag": "THE PORTFOLIO",
+          "port-section-title": "Our Works",
+          "port-tag-1": "BESPOKE SOFAS",
+          "port-title-1": "Chesterfield Sofa Milan",
+          "port-desc-1": "Handcrafted capitonné upholstery in vegetable-tanned Tuscan leather.",
+          "port-tag-2": "CHAIRS",
+          "port-title-2": "Leather Lounge Chair",
+          "port-desc-2": "Metal structure upholstered with thick hand-stitched Tuscan hides.",
+          "port-tag-3": "MARINE",
+          "port-title-3": "Riva Speedboat Cushions",
+          "port-desc-3": "Mold-resistant, water-repellent cushions designed for high offshore salinity.",
+          "port-tag-4": "AUTOMOTIVE",
+          "port-title-4": "Porsche 911 Leatherwork",
+          "port-desc-4": "Historical cabin restoration, natural latex foam, and original era stitches.",
+          "port-tag-5": "BEFORE & AFTER",
+          "port-title-5": "Vintage Seat Restoration",
+          "port-desc-5": "Reconstruction of worn foam, leather crack filling, and color matched dyeing.",
+          
+          "s-tag": "LUXURY SOFAS DIVISION",
+          "s-title": "Sofa Upholstery & <span class='font-serif-italic text-gold'>Restoration</span>",
+          "s-desc": "We specialize in the complete overhaul of contemporary and heritage sofas. We restore structural comfort and wrap seats in fine leather or velvet.",
+          "s-feat-1-title": "Sartorial Know-How",
+          "s-feat-1-desc": "Every wooden frame is inspected and reinforced with seasoned beechwood. We replace webbings and lay down hypo-allergenic memory fillings.",
+          
+          "c-tag": "CHAIRS & ARMCHAIRS DIVISION",
+          "c-title": "Excellent Seating & <span class='font-serif-italic text-gold'>Ergonomics</span>",
+          "c-desc": "From sleek office chairs to iconic mid-century armchairs, we adjust the inner padding density to ensure a superb sitting posture, wrapped in leather.",
+          "c-feat-1-title": "Postural Comfort",
+          "c-feat-1-desc": "We build interior layers with organic natural latex and Calipore open-cell foams to provide a soft yet highly supportive sitting experience.",
+          
+          "b-tag": "MARINE & BOAT DIVISION",
+          "b-title": "Boat Leatherwork & <span class='font-serif-italic text-gold'>Upholstery</span>",
+          "b-desc": "Combining marine engineering with pure design. We craft outdoor cushions using patented water-shedding foams, Alcantara linings, and marine carpets.",
+          "b-feat-1-title": "Salt & UV Sun protection",
+          "b-feat-1-desc": "We stitch upholstery with specialized thick Gore PTFE threads, completely impervious to sea salt rot and sun radiation.",
+          
+          "a-tag": "CLASSIC & SPORTS CAR DIVISION",
+          "a-title": "Classic Cockpits & <span class='font-serif-italic text-gold'>Leather Saddlery</span>",
+          "a-desc": "Filological restoration of heritage and sport car cabins. Bespoke dashboard wrapping, steering wheels, and carpets tailored in Milan.",
+          "a-feat-1-title": "Historical ASI Integrity",
+          "a-feat-1-desc": "We utilize natural horsehair fillings and original stitch patterns to conform fully to the requirements of ASI certificate collectors.",
+          
+          "ab-tag": "THE EFES STUDIO ATELIER",
+          "ab-title": "An Italian Heritage of <span class='font-serif-italic text-gold'>Craftsmanship</span>",
+          "ab-desc": "Founded on absolute excellence, EFES Studio merges generational leather secrets with high-precision engineering for cars, boats, and design furniture.",
+          "ab-stat-1": "Years of Activity",
+          "ab-stat-1-desc": "A quarter of a century of devotion to leather-wrapping perfection.",
+          "ab-stat-2": "Completed Projects",
+          "ab-stat-2-desc": "Boats, sports cars, sofas, and design heritage items restored.",
+          "ab-stat-3": "Made in Italy",
+          "ab-stat-3-desc": "100% select hides tanned at the oldest tanneries in Tuscany.",
+          
+          "f-tag": "QUESTIONS & ANSWERS",
+          "f-title": "Learn More About <span class='font-serif-italic text-gold'>EFES Studio</span>",
+          "q-1": "What leathers do you work with?",
+          "a-1": "We work exclusively with hand-selected full-grain vegetable tanned hides from Tuscany, alongside marine-certified water-shedding leathers.",
+          "q-2": "How long does a custom upholstery project take?",
+          "a-2": "As every project is fully handcrafted, normal crafting times are 4 to 8 weeks for complex sofas or chairs, and 6 to 12 weeks for classic cars or boat interiors.",
+          
+          "co-tag": "CONTACT US",
+          "co-title": "Begin Your <span class='font-serif-italic text-gold'>Bespoke Creation</span>",
+          "form-name": "FULL NAME",
+          "form-email": "EMAIL",
+          "form-message": "CREATION DETAILS (DIMENSIONS, CAR OR BOAT MODEL)",
+          "form-submit": "SEND ENQUIRY",
+          "dir-line-tag": "DIRECT ATELIER HOTLINE",
+          "c-phone": "PHONE",
+          "c-email": "EMAIL",
+          "wa-btn-tag": "WHATSAPP CHAT",
+          "wa-btn-desc": "Launch direct text chat with our craftsman",
+          "f-copy": "© 2026 EFES Studio Milan. All rights reserved.",
+          
+          // Menu buttons & tags
+          "btn-estimate": "BESPOKE ESTIMATE",
+          "m-dir": "ATELIER DIRECTORY",
+          "m-hq": "ATELIER HEADQUARTERS",
+          "nav-btn-sofas": "SOFAS",
+          "nav-btn-chairs": "CHAIRS",
+          "nav-btn-boats": "MARINE",
+          "nav-btn-automotive": "AUTOMOTIVE",
+          "nav-btn-about": "ATELIER",
+          "nav-btn-faq": "FAQ",
+          "nav-btn-contact": "CONTACT",
+          "m-btn-sofas": "Sofas",
+          "m-btn-chairs": "Chairs",
+          "m-btn-boats": "Marine",
+          "m-btn-automotive": "Automotive",
+          "m-btn-about": "Atelier",
+          "m-btn-faq": "FAQ",
+          "m-btn-contact": "Contact",
+          "filter-all": "All",
+          "filter-sofas": "Sofas",
+          "filter-chairs": "Chairs",
+          "filter-boats": "Marine",
+          "filter-automotive": "Automotive",
+          "filter-before-after": "Before & After"
+        }
+      };
+
+      let currentLang = 'it';
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        
+        // Update styling of buttons
+        const btnIt = document.getElementById('lang-it');
+        const btnEn = document.getElementById('lang-en');
+        const mBtnIt = document.getElementById('m-lang-it');
+        const mBtnEn = document.getElementById('m-lang-en');
+        if (lang === 'it') {
+          if (btnIt) btnIt.className = "px-2 py-1 rounded bg-gold text-white shadow-sm transition-all";
+          if (btnEn) btnEn.className = "px-2 py-1 rounded text-neutral-500 hover:text-white transition-all";
+          if (mBtnIt) mBtnIt.className = "px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all bg-gold text-white shadow-sm w-full text-center";
+          if (mBtnEn) mBtnEn.className = "px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all text-neutral-400 hover:text-white w-full text-center";
+        } else {
+          if (btnEn) btnEn.className = "px-2 py-1 rounded bg-gold text-white shadow-sm transition-all";
+          if (btnIt) btnIt.className = "px-2 py-1 rounded text-neutral-500 hover:text-white transition-all";
+          if (mBtnEn) mBtnEn.className = "px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all bg-gold text-white shadow-sm w-full text-center";
+          if (mBtnIt) mBtnIt.className = "px-3 py-1.5 rounded font-mono text-[10px] font-semibold tracking-wider transition-all text-neutral-400 hover:text-white w-full text-center";
+        }
+
+        // Apply translations
+        const keys = Object.keys(translations[lang]);
+        keys.forEach(key => {
+          const el = document.getElementById(key);
+          if (el) {
+            el.innerHTML = translations[lang][key];
+          }
+        });
+      }
+
+      // 2. Tab page switcher
+      function switchPage(pageId) {
+        // Toggle page tabs
+        const tabs = document.querySelectorAll('.page-tab');
+        tabs.forEach(tab => {
+          tab.classList.remove('active');
+        });
+        const targetTab = document.getElementById('page-' + pageId);
+        if (targetTab) {
+          targetTab.classList.add('active');
+        }
+
+        // Update active nav link style
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.classList.remove('text-gold', 'font-medium');
+          link.classList.add('text-neutral-400');
+          if (link.getAttribute('data-page-id') === pageId) {
+            link.classList.add('text-gold', 'font-medium');
+            link.classList.remove('text-neutral-400');
+          }
+        });
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // 3. Section scroll
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      // 4. Accordion toggler
+      function toggleAccordion(id) {
+        const el = document.getElementById(id);
+        if (el.classList.contains('hidden')) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      }
+
+      // 5. Portfolio filter
+      function filterGallery(category) {
+        const items = document.querySelectorAll('.gallery-item');
+        items.forEach(item => {
+          if (category === 'all') {
+            item.style.display = 'block';
+          } else if (category === 'before-after') {
+            if (item.getAttribute('data-category') === 'before-after') {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          } else {
+            if (item.getAttribute('data-category') === category) {
+              item.style.display = 'block';
+            } else {
+              item.style.display = 'none';
+            }
+          }
+        });
+
+        // Update active filter style
+        const buttons = document.querySelectorAll('.port-filter-btn');
+        buttons.forEach(btn => {
+          btn.classList.remove('bg-gold', 'text-white', 'font-semibold');
+          btn.classList.add('text-neutral-400', 'hover:text-white');
+          if (btn.getAttribute('data-filter') === category) {
+            btn.classList.add('bg-gold', 'text-white', 'font-semibold');
+            btn.classList.remove('text-neutral-400', 'hover:text-white');
+          }
+        });
+      }
+
+      // 6. Mobile menu toggler
+      function toggleMobileMenu() {
+        const el = document.getElementById('mobile-menu');
+        if (el.classList.contains('hidden')) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+
+      // 7. Form submission mock
+      function handleFormSubmit(e) {
+        e.preventDefault();
+        const successMsg = document.getElementById('form-success-msg');
+        if (successMsg) {
+          successMsg.textContent = currentLang === 'it' 
+            ? 'Grazie! Abbiamo ricevuto la tua richiesta di preventivo. Verrai ricontattato entro 24 ore.' 
+            : 'Thank you! We have received your estimate enquiry. We will contact you within 24 hours.';
+          successMsg.classList.remove('hidden');
+          
+          // Hide button after success
+          const submitBtn = document.getElementById('form-submit');
+          if (submitBtn) submitBtn.style.display = 'none';
+        }
+        e.target.reset();
+      }
+
+      // Hide splash loader on load
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const loader = document.getElementById('splash-loader');
+          loader.classList.add('opacity-0', 'pointer-events-none');
+        }, 800);
+      });
+    </script>
+  </body>
+</html>
